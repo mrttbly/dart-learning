@@ -1,0 +1,9 @@
+void main() {
+  print('Введите сторону квадрата:');
+
+  double a = double.parse(stdin.readLineSync()!);
+
+  double p = a * 4;
+
+  print('Периметр: $p');
+}
