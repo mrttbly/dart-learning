@@ -1,0 +1,89 @@
+Map<String, int> machine1 = {
+  'water': 500,
+  'beans': 100,
+  'cups': 0
+};
+
+Map<String, int> machine2 = {
+  'water': 300,
+  'beans': 80,
+  'cups': 0
+};
+
+void addWater(Map<String, int> machine, int amount) {
+  machine['water'] = machine['water']! + amount;
+  print('Вода добавлена.');
+}
+
+void addBeans(Map<String, int> machine, int amount) {
+  machine['beans'] = machine['beans']! + amount;
+  print('Зёрна добавлены.');
+}
+
+void makeCoffee(Map<String, int> machine) {
+  if (machine['water']! >= 40 &&
+      machine['beans']! >= 8) {
+
+    machine['water'] = machine['water']! - 40;
+    machine['beans'] = machine['beans']! - 8;
+    machine['cups'] = machine['cups']! + 1;
+
+    print('Эспрессо готов.');
+  } else {
+    print('Недостаточно ресурсов.');
+  }
+}
+
+void showStatus(Map<String, int> machine) {
+  print('Вода: ${machine['water']} мл');
+  print('Зёрна: ${machine['beans']} г');
+  print('Чашки: ${machine['cups']}');
+}
+
+void main() {
+  int choice;
+  int number;
+
+  do {
+    print('\nВыберите кофемашину:');
+    print('1. Кофемашина 1');
+    print('2. Кофемашина 2');
+    print('0. Выход');
+
+    number = int.parse(stdin.readLineSync()!);
+
+    if (number == 0) {
+      break;
+    }
+
+    Map<String, int> machine;
+
+    if (number == 1) {
+      machine = machine1;
+    } else {
+      machine = machine2;
+    }
+
+    print('\n1. Добавить воду');
+    print('2. Добавить зёрна');
+    print('3. Приготовить кофе');
+    print('4. Показать состояние');
+
+    choice = int.parse(stdin.readLineSync()!);
+
+    if (choice == 1) {
+      print('Введите количество воды:');
+      int amount = int.parse(stdin.readLineSync()!);
+      addWater(machine, amount);
+    } else if (choice == 2) {
+      print('Введите количество зёрен:');
+      int amount = int.parse(stdin.readLineSync()!);
+      addBeans(machine, amount);
+    } else if (choice == 3) {
+      makeCoffee(machine);
+    } else if (choice == 4) {
+      showStatus(machine);
+    }
+
+  } while (number != 0);
+}
