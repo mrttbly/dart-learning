@@ -1,0 +1,28 @@
+void main() {
+  print('Введите количество строк M:');
+  int m = int.parse(stdin.readLineSync()!);
+
+  print('Введите количество столбцов N:');
+  int n = int.parse(stdin.readLineSync()!);
+
+  List<List<int>> a = [];
+
+  for (int i = 0; i < m; i++) {
+    List<int> row = [];
+
+    for (int j = 0; j < n; j++) {
+      row.add(10 * (i + 1));
+    }
+
+    a.add(row);
+  }
+
+  print('Результат:');
+
+  for (int i = 0; i < m; i++) {
+    for (int j = 0; j < n; j++) {
+      stdout.write('${a[i][j]} ');
+    }
+    print('');
+  }
+}
