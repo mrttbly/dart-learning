@@ -1,0 +1,33 @@
+void main() {
+  print('Введите количество строк M:');
+  int m = int.parse(stdin.readLineSync()!);
+
+  print('Введите количество столбцов N:');
+  int n = int.parse(stdin.readLineSync()!);
+
+  List<int> a = [];
+
+  print('Введите $m чисел:');
+
+  for (int i = 0; i < m; i++) {
+    a.add(int.parse(stdin.readLineSync()!));
+  }
+
+  List<List<int>> matrix = [];
+
+  for (int i = 0; i < m; i++) {
+    List<int> row = [];
+
+    for (int j = 0; j < n; j++) {
+      row.add(a[i]);
+    }
+
+    matrix.add(row);
+  }
+
+  print('Матрица:');
+
+  for (int i = 0; i < m; i++) {
+    print(matrix[i]);
+  }
+}
