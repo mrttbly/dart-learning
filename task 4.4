@@ -1,0 +1,60 @@
+int water = 500;
+int beans = 100;
+int cups = 0;
+
+void addWater(int amount) {
+  water += amount;
+  print('Добавлено воды: $amount мл');
+}
+
+void addBeans(int amount) {
+  beans += amount;
+  print('Добавлено зёрен: $amount г');
+}
+
+void makeCoffee() {
+  if (water >= 40 && beans >= 8) {
+    water -= 40;
+    beans -= 8;
+    cups++;
+
+    print('Эспрессо готов.');
+  } else {
+    print('Недостаточно ресурсов для приготовления кофе.');
+  }
+}
+
+void showStatus() {
+  print('Вода: $water мл');
+  print('Зёрна: $beans г');
+  print('Количество чашек: $cups');
+}
+
+void main() {
+  int choice;
+
+  do {
+    print('\n1. Добавить воду');
+    print('2. Добавить зёрна');
+    print('3. Приготовить эспрессо');
+    print('4. Показать состояние');
+    print('0. Выход');
+
+    choice = int.parse(stdin.readLineSync()!);
+
+    if (choice == 1) {
+      print('Введите количество воды:');
+      int amount = int.parse(stdin.readLineSync()!);
+      addWater(amount);
+    } else if (choice == 2) {
+      print('Введите количество зёрен:');
+      int amount = int.parse(stdin.readLineSync()!);
+      addBeans(amount);
+    } else if (choice == 3) {
+      makeCoffee();
+    } else if (choice == 4) {
+      showStatus();
+    }
+
+  } while (choice != 0);
+}
